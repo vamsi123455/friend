@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WELCOME</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            margin: 0;
+            transition: background-color 1s ease;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 32px;
+            display: none;
+        }
+
+        p#bondMessage {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            color: #8b008b;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        img#friendImage {
+            margin: 60px auto 0;
+            width: 300px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        p#friendPara {
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            color: #444;
+            width: 80%;
+            margin: 30px auto;
+            display: none;
+            white-space: pre-wrap;
+        }
+
+        .error {
+            color: red;
+            display: block !important;
+        }
+
+        #musicButton {
+            margin-top: 30px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        #hiMessage {
+            font-size: 28px;
+            color: #8a2be2;
+            font-family: 'Great Vibes', cursive;
+            display: none;
+        }
+    </style>
+</head>
+<body id="pageBody">
+    <h1 id="message"></h1>
+    <p id="bondMessage"></p>
+
+    <!-- Hi Nidhi message with custom font -->
+    <p id="hiMessage">Hi Nidhi</p>
+
+    <button id="musicButton" onclick="startMusic()"> Click to Proceed</button>
+
+    <img id="friendImage" src="image.png" alt="Friendship Greeting Image" />
+    <p id="friendPara"></p>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        const messageElement = document.getElementById('message');
+        const bondMessageElement = document.getElementById('bondMessage');
+        const imageElement = document.getElementById('friendImage');
+        const musicButton = document.getElementById('musicButton');
+        const bgMusic = document.getElementById('bgMusic');
+        const friendPara = document.getElementById('friendPara');
+        const pageBody = document.getElementById('pageBody');
+        const hiMessage = document.getElementById('hiMessage');
+
+        function isColor(strColor) {
+            const s = new Option().style;
+            s.color = strColor;
+            return s.color !== '';
+        }
+
+        function typeParagraph(text, element, delay = 80) {
+            let words = text.split(" ");
+            let index = 0;
+            element.textContent = "";
+            let interval = setInterval(() => {
+                if (index < words.length) {
+                    element.textContent += words[index] + " ";
+                    index++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, delay);
+        }
+
+        function startMusic() {
+            bgMusic.play();
+            messageElement.style.display = 'block';
+            imageElement.style.display = 'block';
+            friendPara.style.display = 'block';
+            bondMessageElement.style.opacity = '1';
+            musicButton.style.display = 'none';
+            hiMessage.style.display = 'none'; // Hide Hi Nidhi on click
+
+            const paraText = "Friendship is one of the most beautiful bonds in life. It is built on trust, love, support, and countless shared memories. A true friend brings joy in our good times and strength in our difficult moments. They accept us for who we are and stand by us no matter what. Friendship doesn't need daily conversations or constant togetherness, as long as the relationship lives in the heart.";
+            typeParagraph(paraText, friendPara, 100);
+        }
+
+        if (name && name.toLowerCase() === "harsha") {
+            const formattedName = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+            messageElement.innerText = `Happy Friendship Day, ${formattedName}! 💐`;
+            bondMessageElement.innerText = "I hope this bond continues forever 💛";
+            musicButton.style.display = 'inline-block';
+            hiMessage.style.display = 'block'; // Show "Hi Nidhi"
+
+            messageElement.style.display = 'none';
+            imageElement.style.display = 'none';
+            friendPara.style.display = 'none';
+            bondMessageElement.style.opacity = '0';
+
+            pageBody.style.backgroundColor = isColor(name) ? name.toLowerCase() : "#fff0f5";
+        } else {
+            messageElement.innerText = "❌ Please enter your name";
+            messageElement.classList.add('error');
+            bondMessageElement.style.display = 'none';
+            imageElement.style.display = 'none';
+            musicButton.style.display = 'none';
+            friendPara.style.display = 'none';
+            hiMessage.style.display = 'none'; // Hide "Hi Nidhi" if name doesn't match
+            bgMusic.pause();
+            pageBody.style.backgroundColor = "#ffffff";
+        }
+    </script>
+</body>
+</html>
